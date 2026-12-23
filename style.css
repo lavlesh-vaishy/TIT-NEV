@@ -1,0 +1,213 @@
+/* ===== Accessible Campus Navigation – style.css ===== */
+
+/* ---------- Base & readable typography ---------- */
+:root {
+  --primary: #0b4f8a;      /* dark blue – high contrast on white */
+  --primary-dark: #073459;
+  --accent: #ffbf47;       /* focus highlight */
+  --text: #1a1a1a;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --border: #c8d1dc;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans Devanagari", "Noto Sans", Arial, sans-serif;
+  font-size: 1.125rem;     /* 18px – easy to read */
+  line-height: 1.7;        /* comfortable spacing for Hindi text */
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+h1, h2, h3 { line-height: 1.3; color: var(--primary-dark); }
+h1 { font-size: 2.25rem; margin: 0 0 .25rem; color: #fff; }
+h2 { font-size: 1.4rem; margin-top: 0; }
+h3 { font-size: 1.1rem; margin-bottom: .25rem; }
+
+a { color: var(--primary); }
+
+/* Clear, visible keyboard focus */
+a:focus-visible,
+.menu-toggle:focus-visible + .menu-button {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #000;
+  padding: .75rem 1rem;
+  font-weight: bold;
+  z-index: 100;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+/* ---------- Header & navigation ---------- */
+.site-header {
+  background: var(--primary);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: .75rem;
+  padding-bottom: .75rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+.logo small { display: block; font-size: .8rem; font-weight: normal; }
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: .25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  padding: .6rem .9rem;    /* large touch target */
+  border-radius: 6px;
+}
+.main-nav a:hover,
+.main-nav a:focus-visible { background: var(--primary-dark); text-decoration: underline; }
+
+/* Hidden checkbox used for the mobile menu */
+.menu-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.menu-button { display: none; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  padding: 3rem 0;
+  text-align: center;
+}
+.hero .subtitle { font-size: 1.2rem; margin-top: 0; opacity: .95; }
+
+/* ---------- Cards (multi-column grid) ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* Desktop: 3 columns */
+  gap: 1.5rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--primary);
+  border-radius: 10px;
+  padding: 1.5rem;
+  scroll-margin-top: 90px;  /* stops sticky header covering the heading */
+}
+
+.card-highlight {
+  grid-column: span 2;
+  border-top-color: #1b7a3a;
+  background: #f0faf3;
+}
+
+.card ul { padding-left: 1.25rem; margin-top: .25rem; }
+.card li { margin-bottom: .35rem; }
+
+dl { margin: 0 0 .5rem; }
+dt { font-weight: bold; color: var(--primary-dark); }
+dd { margin: 0 0 .5rem; }
+
+.help {
+  font-weight: bold;
+  background: #fff;
+  border: 2px dashed #1b7a3a;
+  padding: .75rem;
+  border-radius: 8px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--primary-dark);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+.site-footer a { color: #fff; }
+.site-footer p { margin: .25rem 0; }
+
+/* ===================================================
+   RESPONSIVE DESIGN
+   =================================================== */
+
+/* Tablet: 2 columns, nav wraps below logo */
+@media (max-width: 1024px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .card-highlight { grid-column: span 2; }
+  .main-nav { width: 100%; margin-top: .5rem; }
+  .main-nav ul { flex-wrap: wrap; justify-content: center; }
+}
+
+/* Mobile: single column, simple toggle menu */
+@media (max-width: 640px) {
+  body { font-size: 1.05rem; }
+  h1 { font-size: 1.75rem; }
+
+  .cards { grid-template-columns: 1fr; }
+  .card-highlight { grid-column: span 1; }
+
+  .menu-button {
+    display: block;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 6px;
+    padding: .4rem .8rem;
+    cursor: pointer;
+  }
+
+  .main-nav { display: none; }
+  .menu-toggle:checked ~ .main-nav { display: block; }
+
+  .main-nav ul { flex-direction: column; }
+  .main-nav a { border-bottom: 1px solid rgba(255,255,255,.25); }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
