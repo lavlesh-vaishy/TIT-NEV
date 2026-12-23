@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIT NEV Admin Panel</title>
+  <meta name="theme-color" content="#0b4f8a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="admin">
+  <header class="topbar">
+    <strong>⚙️ TIT NEV Admin</strong>
+    <div class="top-actions">
+      <a href="index.html" class="chip">🧭 ऐप</a>
+      <button id="logoutBtn" class="chip" type="button">लॉगआउट</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <p id="adminMsg" class="notice" role="status">जाँच हो रही है…</p>
+
+    <div id="adminArea" class="hidden">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="placesTab" role="tab">📍 स्थान</button>
+        <button class="tab" data-tab="usersTab" role="tab">👥 यूज़र</button>
+      </div>
+
+      <!-- Places -->
+      <section id="placesTab">
+        <div id="adminMap" aria-label="नक्शे पर टैप करके पिन लगाएँ"></div>
+        <p class="muted">💡 सबसे सटीक पिन: भवन के दरवाज़े पर खड़े होकर "मेरी लोकेशन से पिन लगाओ" दबाएँ। या नक्शे पर टैप करें।</p>
+
+        <form id="placeForm" class="card form">
+          <h2 id="formTitle">नया स्थान जोड़ें</h2>
+          <input type="hidden" id="fId">
+          <label>नाम (English)<input id="fName" required></label>
+          <label>नाम (हिंदी)<input id="fHi"></label>
+          <label>श्रेणी
+            <select id="fCat">
+              <option value="academic">🏫 शैक्षणिक भवन</option><option value="office">🏢 कार्यालय</option>
+              <option value="library">📚 पुस्तकालय</option><option value="lab">💻 लैब</option>
+              <option value="food">🍽️ कैंटीन</option><option value="hall">🎭 सभागार</option>
+              <option value="access">♿ दिव्यांग सहायता</option><option value="gate">🚪 गेट</option>
+              <option value="park">🌳 उद्यान</option><option value="hostel">🛏️ हॉस्टल</option>
+              <option value="other">📍 अन्य</option>
+            </select></label>
+          <label>विवरण<textarea id="fDesc" rows="2"></textarea></label>
+          <label>समय<input id="fTime" placeholder="सोम–शनि, 9:00 – 5:00"></label>
+          <label>फोटो URL (या images/library.jpg)<input id="fPhoto"></label>
+          <div class="row">
+            <label>Latitude<input id="fLat" type="number" step="any" required></label>
+            <label>Longitude<input id="fLng" type="number" step="any" required></label>
+          </div>
+          <button id="hereBtn" type="button" class="btn btn-green">📡 मेरी लोकेशन से पिन लगाओ</button>
+          <p id="hereMsg" class="muted" aria-live="polite"></p>
+          <div class="row">
+            <button type="submit" class="btn">💾 सेव करें</button>
+            <button type="button" id="resetForm" class="btn btn-light">नया</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="row between">
+            <h2>सभी स्थान</h2>
+            <button id="importBtn" type="button" class="chip">⬇ डिफ़ॉल्ट स्थान जोड़ें</button>
+          </div>
+          <ul id="adminList" class="admin-list"></ul>
+        </div>
+      </section>
+
+      <!-- Users -->
+      <section id="usersTab" class="hidden">
+        <div class="card">
+          <h2>लॉगिन किए यूज़र</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>नाम</th><th>Gmail</th><th>मोबाइल</th></tr></thead>
+            <tbody id="userRows"></tbody>
+          </table></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="places.js"></script>
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
