@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="सुलभ कैंपस नेविगेशन – कैंपस सेवाओं की जानकारी (Accessible Campus Navigation)">
+  <title>TIT NEV | सुलभ कैंपस नेविगेशन</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b4f8a">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+  <!-- Skip link: keyboard / screen reader users can jump straight to content -->
+  <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ (Skip to main content)</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" id="top">
+        <span aria-hidden="true">🏫</span>
+        <span>TIT NEV <small>कैंपस सेवाएँ · Campus Services</small></span>
+      </a>
+
+      <!-- Mobile menu toggle (pure CSS, no JavaScript) -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="मेन्यू खोलें / Open menu">
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">☰ मेन्यू</label>
+
+      <nav class="main-nav" aria-label="मुख्य नेविगेशन (Main navigation)">
+        <ul>
+          <li><a href="#library">पुस्तकालय</a></li>
+          <li><a href="#computer-lab">कंप्यूटर लैब</a></li>
+          <li><a href="#admin">प्रशासनिक कार्यालय</a></li>
+          <li><a href="#cafeteria">कैंटीन</a></li>
+          <li><a href="#accessibility">दिव्यांग सहायता</a></li>
+          <li><a href="index.html">🧭 GPS ऐप</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title">सुलभ कैंपस नेविगेशन</h1>
+        <p class="subtitle" lang="en">Accessible Campus Navigation Information Page</p>
+        <p>कैंपस की सभी प्रमुख सेवाओं की जानकारी एक ही जगह पर – स्थान, समय और सुविधाएँ।</p>
+      </div>
+    </section>
+
+    <div class="container cards">
+
+      <!-- 1. Library -->
+      <article class="card" id="library" aria-labelledby="library-title">
+        <h2 id="library-title"><span aria-hidden="true">📚</span> 1. पुस्तकालय <span lang="en">(Library)</span></h2>
+        <dl>
+          <dt>स्थान (Location)</dt>
+          <dd>मुख्य भवन, भूतल (Ground Floor), कमरा नं. 101</dd>
+          <dt>खुलने का समय (Timings)</dt>
+          <dd>सोमवार – शनिवार: सुबह 9:00 से शाम 6:00 तक</dd>
+        </dl>
+        <h3>सुविधाएँ (Facilities)</h3>
+        <ul>
+          <li>पाठ्यपुस्तकें, संदर्भ पुस्तकें और पत्रिकाएँ</li>
+          <li>शांत पठन कक्ष (Reading Room) – 100 सीटें</li>
+          <li>पुस्तक जारी करने व लौटाने की सुविधा</li>
+          <li>ई-लाइब्रेरी और समाचार पत्र</li>
+        </ul>
+      </article>
+
+      <!-- 2. Computer Lab -->
+      <article class="card" id="computer-lab" aria-labelledby="lab-title">
+        <h2 id="lab-title"><span aria-hidden="true">💻</span> 2. कंप्यूटर लैब <span lang="en">(Computer Lab)</span></h2>
+        <dl>
+          <dt>स्थान (Location)</dt>
+          <dd>आईटी ब्लॉक, पहली मंज़िल (First Floor)</dd>
+          <dt>लैब का समय (Lab Timings)</dt>
+          <dd>सोमवार – शुक्रवार: सुबह 10:00 से शाम 5:00 तक</dd>
+        </dl>
+        <h3>सुविधाएँ (Facilities)</h3>
+        <ul>
+          <li>60 कंप्यूटर</li>
+          <li>हाई-स्पीड इंटरनेट और वाई-फाई</li>
+          <li>प्रिंटर और स्कैनर</li>
+          <li>स्क्रीन रीडर सॉफ़्टवेयर वाले कंप्यूटर</li>
+        </ul>
+      </article>
+
+      <!-- 3. Administration Office -->
+      <article class="card" id="admin" aria-labelledby="admin-title">
+        <h2 id="admin-title"><span aria-hidden="true">🏢</span> 3. प्रशासनिक कार्यालय <span lang="en">(Administration Office)</span></h2>
+        <dl>
+          <dt>स्थान (Location)</dt>
+          <dd>मुख्य द्वार के पास, प्रशासनिक भवन</dd>
+          <dt>कार्यालय का समय (Office Hours)</dt>
+          <dd>सोमवार – शनिवार: सुबह 10:00 से शाम 4:00 तक</dd>
+        </dl>
+        <h3>सेवाएँ (Services)</h3>
+        <ul>
+          <li>प्रवेश प्रक्रिया (Admission)</li>
+          <li>फीस जमा करना (Fee Payment)</li>
+          <li>प्रमाण पत्र – बोनाफाइड, टीसी, माइग्रेशन (Certificates)</li>
+          <li>विद्यार्थी सहायता और छात्रवृत्ति (Student Help &amp; Scholarship)</li>
+        </ul>
+      </article>
+
+      <!-- 4. Cafeteria -->
+      <article class="card" id="cafeteria" aria-labelledby="cafe-title">
+        <h2 id="cafe-title"><span aria-hidden="true">🍽️</span> 4. कैंटीन <span lang="en">(Cafeteria)</span></h2>
+        <dl>
+          <dt>स्थान (Location)</dt>
+          <dd>खेल मैदान के पास, भूतल</dd>
+          <dt>खुलने का समय (Timings)</dt>
+          <dd>सोमवार – शनिवार: सुबह 8:30 से शाम 5:30 तक</dd>
+        </dl>
+        <h3>उपलब्ध (Available)</h3>
+        <ul>
+          <li>नाश्ता – पोहा, समोसा, सैंडविच</li>
+          <li>दोपहर का भोजन – थाली</li>
+          <li>पेय पदार्थ – चाय, कॉफ़ी, जूस, पानी</li>
+          <li>व्हीलचेयर के लिए नीची काउंटर</li>
+        </ul>
+      </article>
+
+      <!-- 5. Accessibility Services -->
+      <article class="card card-highlight" id="accessibility" aria-labelledby="access-title">
+        <h2 id="access-title"><span aria-hidden="true">♿</span> 5. दिव्यांग सहायता सुविधाएँ <span lang="en">(Accessibility Services)</span></h2>
+        <ul>
+          <li><strong>व्हीलचेयर रैंप:</strong> सभी मुख्य भवनों के प्रवेश द्वार पर</li>
+          <li><strong>लिफ्ट:</strong> मुख्य भवन और आईटी ब्लॉक में (ब्रेल बटन सहित)</li>
+          <li><strong>दिव्यांग शौचालय:</strong> हर भवन के भूतल पर</li>
+          <li><strong>व्हीलचेयर उपलब्ध:</strong> प्रशासनिक कार्यालय से निःशुल्क</li>
+          <li><strong>सहायता डेस्क:</strong> सुबह 9:00 से शाम 5:00 तक</li>
+        </ul>
+        <p class="help">
+          सहायता के लिए संपर्क करें:
+          <a href="tel:+910000000000">+91-00000-00000</a>
+        </p>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 कैंपस सेवाएँ | सभी के लिए सुलभ कैंपस</p>
+      <p><a href="#top">ऊपर जाएँ ↑ (Back to top)</a></p>
+    </div>
+  </footer>
+
+  <!-- Register service worker so TIT NEV installs as an app -->
+  <script>
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+  </script>
+</body>
+</html>
