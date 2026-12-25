@@ -1,5 +1,5 @@
 // TIT NEV service worker – network first, offline fallback (same-origin files only)
-const CACHE = 'tit-nev-v2';
+const CACHE = 'tit-nev-v3';
 const FILES = ['./', './index.html', './admin.html', './info.html', './app.css', './style.css', './app.js', './admin.js',
   './common.js', './places.js', './firebase-config.js', './manifest.json', './icon-192.png', './icon-512.png',
   './images/campus.jpg', './images/main-building.jpg', './images/library.jpg', './images/cafeteria.jpg',
