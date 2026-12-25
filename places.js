@@ -42,8 +42,8 @@ window.DEFAULT_PLACES = [
   {
     id: "library", name: "Central Library", hi: "पुस्तकालय", cat: "library",
     lat: 23.2607, lng: 77.4985, verified: false,
-    photo: "images/library.jpg", timing: "सोम–शनि, 9:00 – 6:00",
-    desc: "3 लाख+ किताबें, पत्रिकाएँ, ई-लाइब्रेरी और शांत पठन कक्ष।"
+    photo: "images/library.jpg", timing: "सभी कार्यदिवस, सुबह 8:00 – रात 8:00 · पठन कक्ष रविवार व राजपत्रित अवकाश पर बंद",
+    desc: "48,000+ किताबें, 6,950 वर्ग फुट, 20 कंप्यूटर वाली डिजिटल लाइब्रेरी, DELNET और NPTEL वीडियो लेक्चर।"
   },
   {
     id: "computer-lab", name: "Computer Lab", hi: "कंप्यूटर लैब", cat: "lab",
